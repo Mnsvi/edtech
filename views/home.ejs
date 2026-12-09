@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EdStar | Home</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <a href="/home">EdStar</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="/home" class="active">Home</a></li>
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/courses">Courses</a></li>
+        <li><a href="/privacypolicy">Privacy Policy</a></li>
+        <li><a href="/teams">Teams</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Upgrade Your Skills Today</h1>
+      <p>Learn from industry experts with structured, hands-on courses designed to accelerate your career.</p>
+      <a href="#courses-section" class="btn-primary">Explore Courses</a>
+    </div>
+  </section>
+
+  <!-- Courses Section -->
+  <section id="courses-section" class="courses-container">
+    <h2 class="section-title">Our Courses</h2>
+
+    <div class="course-grid">
+      <% if (typeof coursedata !== 'undefined' && coursedata.length > 0) { %>
+        <% coursedata.forEach((course) => { %>
+          <div class="course-card">
+            <img src="<%= course.image %>" alt="<%= course.title %>" class="course-img" />
+            <div class="course-body">
+              <span class="course-badge"><%= course.category %></span>
+              <h3 class="course-title"><%= course.title %></h3>
+              <p class="course-desc"><%= courses.description %></p>
+              <div class="course-footer">
+                <span class="course-meta"><%= course.duration %> • <%= course.price %></span>
+                <a href="/courses" class="btn-enroll">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <p style="text-align: center; grid-column: 1 / -1;">No courses available right now.</p>
+      <% } %>
+    </div>
+  </section>
+
+</body>
+</html>
