@@ -1,8 +1,14 @@
 [
-    {
-        "id":1,
-        "name":"hi",
-        "email" : "hi@gmail.com",
-        "paassword": 123
-    }
+  {
+    "id": 1,
+    "name": "hi",
+    "email": "hi@gmail.com",
+    "paassword": 123
+  },
+  {
+    "id": 2,
+    "name": "Manasvi Mahajan",
+    "email": "m@gmail.com",
+    "password": "1234512323"
+  }
 ]

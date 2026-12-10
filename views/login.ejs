@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EdStar | Login</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <a href="/home">EdStar</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="/home">Home</a></li>
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/courses">Courses</a></li>
+        <li><a href="/privacypolicy">Privacy Policy</a></li>
+        <li><a href="/teams">Teams</a></li>
+      </ul>
+      <div class="auth-buttons">
+        <a href="/login" class="btn-login">Login</a>
+        <a href="/signup" class="btn-signup">Sign Up</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Login Form -->
+  <main class="auth-container">
+    <div class="auth-card">
+      <h2>Welcome Back</h2>
+      <p class="auth-subtitle">Login to continue learning on EdStar</p>
+
+      <% if (typeof error !== 'undefined' && error) { %>
+        <p style="color: #dc2626; text-align: center; margin-bottom: 1rem; font-size: 0.9rem;">
+          <%= error %>
+        </p>
+      <% } %>
+
+      <form action="/login" method="POST" class="auth-form">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required />
+        </div>
+
+        <button type="submit" class="btn-submit">Login</button>
+      </form>
+
+      <p class="auth-switch">
+        Don't have an account? <a href="/signup">Sign up here</a>
+      </p>
+    </div>
+  </main>
+
+</body>
+</html>

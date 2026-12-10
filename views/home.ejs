@@ -17,10 +17,14 @@
       <ul class="nav-links">
         <li><a href="/home" class="active">Home</a></li>
         <li><a href="/about">About Us</a></li>
-        <li><a href="/courses">Courses</a></li>
+        <li><a href="#courses-section">Courses</a></li>
         <li><a href="/privacypolicy">Privacy Policy</a></li>
         <li><a href="/teams">Teams</a></li>
       </ul>
+      <div class="auth-buttons">
+        <a href="/login" class="btn-login">Login</a>
+        <a href="/signup" class="btn-signup">Sign Up</a>
+      </div>
     </nav>
   </header>
 
@@ -41,14 +45,24 @@
       <% if (typeof coursedata !== 'undefined' && coursedata.length > 0) { %>
         <% coursedata.forEach((course) => { %>
           <div class="course-card">
-            <img src="<%= course.image %>" alt="<%= course.title %>" class="course-img" />
             <div class="course-body">
-              <span class="course-badge"><%= course.category %></span>
-              <h3 class="course-title"><%= course.title %></h3>
-              <p class="course-desc"><%= courses.description %></p>
+              <div class="course-tags">
+                <span class="course-badge"><%= course.category %></span>
+                <span class="course-level"><%= course.level %></span>
+              </div>
+
+              <h3 class="course-title"><%= course.name %></h3>
+              <p class="course-instructor">By <%= course.instructor %></p>
+              <p class="course-desc"><%= course.description %></p>
+
               <div class="course-footer">
-                <span class="course-meta"><%= course.duration %> • <%= course.price %></span>
-                <a href="/courses" class="btn-enroll">Enroll Now</a>
+                <div class="course-meta">
+                  <span class="course-price">
+                    <%= course.price === 0 ? 'Free' : '₹' + course.price %>
+                  </span>
+                  <span class="course-duration">• <%= course.duration %></span>
+                </div>
+                <!-- <a href="/courses" class="btn-enroll">Enroll Now</a> -->
               </div>
             </div>
           </div>
